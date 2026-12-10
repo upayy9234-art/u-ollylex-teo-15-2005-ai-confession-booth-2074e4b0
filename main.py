@@ -44,6 +44,8 @@ def validate(text):
             )
     if "\n" in text or "\r" in text:
         raise ValueError("entry text must be a single line")
+    if text != text.strip() or "  " in text:
+        raise ValueError("entry text must have no stray or doubled spaces")
     text.encode("utf-8")
     return text
 
